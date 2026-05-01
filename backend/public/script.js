@@ -312,15 +312,15 @@ async function loadUsers() {
         // Populate Assignee dropdown
         const assigneeSelect = document.getElementById('task-assignee');
         if (assigneeSelect) {
-            assigneeSelect.innerHTML = '<option value="" selected>Unassigned</option>' + 
-                '<option value="self">Assign to Self</option>' +
-                users.map(u => `<option value="${u.id}">${u.name} (${u.role})</option>`).join('');
+            assigneeSelect.innerHTML = '<option class="bg-slate-900 text-white" value="" selected>Unassigned</option>' + 
+                '<option class="bg-slate-900 text-white" value="self">Assign to Self</option>' +
+                users.map(u => `<option class="bg-slate-900 text-white py-1" value="${u.id}">${u.name} (${u.role})</option>`).join('');
         }
 
         // Populate Project Members multiselect
         const membersSelect = document.getElementById('project-members-select');
         if (membersSelect) {
-            membersSelect.innerHTML = users.map(u => `<option value="${u.id}">${u.name} (${u.role})</option>`).join('');
+            membersSelect.innerHTML = users.map(u => `<option class="bg-slate-900 text-white p-2 border-b border-white/10 hover:bg-purple-500/20 transition-colors cursor-pointer" value="${u.id}">${u.name} (${u.role})</option>`).join('');
         }
     } catch (err) {
         console.error("Failed to load users", err);
